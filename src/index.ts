@@ -15,6 +15,12 @@ type OrderStatus =
   | "shipped"
   | "cancelled";
 
+enum PaymentMethod {
+  CASH = "CASH",
+  CARD = "CARD",
+  TRANSFER = "TRANSFER"
+}
+
 interface Customer {
   id: number;
   name: string;
@@ -34,6 +40,7 @@ interface Order {
   customer: Customer;
   items: OrderItem[];
   status: OrderStatus;
+  paymentMethod: PaymentMethod; 
   total: number;
 }
 
@@ -92,8 +99,31 @@ const order: Order = {
   customer,
   items,
   status: "pending",
+  paymentMethod: PaymentMethod.CARD, // Uso del enum aquí
   total: calculateOrderTotal(items)
 };
 
 console.log("Pedido creado:", order);
 console.log("Stock de laptop tras vender 1:", updateStock(laptop, 1).stock);
+
+const selectedProduct = findProductById(products, 99); 
+
+if (selectedProduct) {
+  console.log("Producto encontrado:", selectedProduct.name);
+} else {
+  console.log("Producto no encontrado en el catálogo");
+}
+
+interface ServiceResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
+}
+
+const response: ServiceResponse<Order> = {
+  success: true,
+  message: "Pedido creado correctamente",
+  data: order
+};
+
+console.dir(response, { depth: null });
