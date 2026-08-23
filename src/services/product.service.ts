@@ -1,4 +1,5 @@
 import type { Product } from "../models/product.js";
+import type { ServiceResponse } from "../types/response.js";
 
 export function findProductById(
   products: Product[],
@@ -19,4 +20,21 @@ export function updateStock(
   }
   const newStock = product.stock - quantity;
   return { ...product, stock: newStock, available: newStock > 0 };
+}
+
+export function getAvailableProducts(products: Product[]): Product[] {
+  return products.filter((product) => product.available);
+}
+
+export function searchProducts(products: Product[], term: string): Product[] {
+  const query = term.toLowerCase();
+  return products.filter((product) => product.name.toLowerCase().includes(query));
+}
+
+export function getCatalogResponse(products: Product[]): ServiceResponse<Product[]> {
+  return {
+    success: true,
+    message: "Catálogo completo obtenido con éxito",
+    data: products
+  };
 }
